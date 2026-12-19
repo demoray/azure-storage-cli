@@ -243,7 +243,7 @@ pub async fn blob_commands(
             lease_id,
             tags,
         } => {
-            let tags = tags.map(to_tags).unwrap_or_default();
+            let tags = tags.map_or_default(to_tags);
             let mut builder = blob_client.set_tags(tags);
             args!(builder, if_tags, lease_id);
             let response = builder.await?;
