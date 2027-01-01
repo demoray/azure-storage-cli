@@ -37,7 +37,7 @@ jobs:
     - run: rustup update
     - run: rustup target add ${{ matrix.target }}
       if: ${{ matrix.target }}
-    - uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
       with:
         prefix-key: rust-$${ matrix.build }}-${{ matrix.os }}-${{ matrix.target }}
     - uses: baptiste0928/cargo-install@b687c656bda5733207e629b50a22bf68974a0305
